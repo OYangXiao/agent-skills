@@ -27,11 +27,11 @@ releasedAt      发布时间，仅作信息展示
 
 ```bash
 # 安装到用户级 Agent 目录
-python3 sync-agents.py install-github OYangXiao/harness-model-router \
+./sync-agents.sh install-github OYangXiao/harness-model-router \
   --target ~/.harness-agents/skills/harness-model-router
 
 # 定期检查升级（可手工或交给系统定时器）
-python3 sync-agents.py check-github OYangXiao/product-discovery \
+./sync-agents.sh check-github OYangXiao/product-discovery \
   --target ~/.harness-agents/skills/product-discovery
 ```
 
@@ -40,7 +40,11 @@ python3 sync-agents.py check-github OYangXiao/product-discovery \
 ## 发布新版本
 
 ```bash
-python3 release-agent.py /path/to/agent --version 0.2.0
+./release-agent.sh /path/to/agent --version 0.2.0
 ```
 
 该命令更新 `version`、`releasedAt` 和 `contentSha256`；随后提交到对应仓库。
+
+## 依赖
+
+同步与发布只需要 **gh（已登录）+ git + Bash**，不需要 Python。
